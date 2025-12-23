@@ -363,3 +363,5 @@ Script mencakup:
 **Deadline**: December 23, 2025
 
 **Coverage**: 50%+ on all core layers
+
+**Link Youtube**: https://youtu.be/EQi4pWSKCmA 
