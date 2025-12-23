@@ -1,0 +1,66 @@
+{{define "about"}}
+<section id="about" class="py-20 bg-gray-800/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">About Me</h2>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                Passionate full-stack developer with 5+ years of experience building scalable web applications
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div class="space-y-6">
+                <p class="text-lg text-gray-300 leading-relaxed">
+                    I specialize in creating modern, responsive web applications using cutting-edge technologies. 
+                    My journey in software development started during my computer science degree, and I've been 
+                    building and shipping products ever since.
+                </p>
+                <p class="text-lg text-gray-300 leading-relaxed">
+                    I believe in writing clean, maintainable code and always strive to deliver the best user experience 
+                    possible. When I'm not coding, you can find me contributing to open-source projects, 
+                    attending tech meetups, or exploring new technologies.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 mt-8">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-code w-5 h-5 text-blue-400"></i>
+                        <span>Frontend Development</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-server w-5 h-5 text-green-400"></i>
+                        <span>Backend Development</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-database w-5 h-5 text-purple-400"></i>
+                        <span>Database Design</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-mobile-alt w-5 h-5 text-yellow-400"></i>
+                        <span>Responsive Design</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="space-y-6">
+                <h3 class="text-2xl font-bold mb-6">Technical Skills</h3>
+                <div class="space-y-4">
+                    {{range .Skills}}
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <span class="font-medium">{{.Name}}</span>
+                            <span class="text-gray-400">{{.Level}}%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div 
+                                class="h-2 rounded-full skill-bar-fill {{if eq .Category "Backend"}}backend{{else if eq .Category "Database"}}database{{else if eq .Category "DevOps"}}devops{{end}}"
+                                style="width: {{.Level}}%"
+                            ></div>
+                        </div>
+                    </div>
+                    {{end}}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{end}}

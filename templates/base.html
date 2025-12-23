@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ .Title }} - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .bg-gradient-primary {
+        background: linear-gradient(
+          135deg,
+          rgba(29, 78, 216, 0.95) 0%,
+          rgba(15, 46, 138, 0.95) 100%
+        );
+      }
+
+      .skill-bar-fill {
+        background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+      }
+
+      .skill-bar-fill.backend {
+        background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+      }
+
+      .skill-bar-fill.database {
+        background: linear-gradient(90deg, #a855f7 0%, #9333ea 100%);
+      }
+
+      .skill-bar-fill.devops {
+        background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
+      }
+
+      .animate-bounce {
+        animation: bounce 2s infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .project-card {
+        transition: all 0.3s ease;
+      }
+
+      .project-card:hover {
+        border-color: #3b82f6;
+        transform: translateY(-4px);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-900 text-white">
+    {{template "navbar" .}} {{template "hero" .}} {{template "about" .}}
+    {{template "projects" .}} {{template "contact" .}} {{template "footer" .}}
+
+    <script>
+      // Smooth scroll function
+      function scrollTo(sectionId) {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+
+      // Add event listeners to navigation links
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          const sectionId = this.getAttribute("data-section");
+          if (sectionId) {
+            scrollTo(sectionId);
+          }
+        });
+      });
+
+      // Form submission
+      document
+        .getElementById("contactForm")
+        ?.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const formData = new FormData(this);
+          const data = {
+            name: formData.get("name"),
+            email: formData.get("email"),
+            subject: formData.get("subject"),
+            message: formData.get("message"),
+          };
+
+          fetch("/api/contacts", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(data),
+          })
+            .then((response) => response.json())
+            .then((result) => {
+              alert("Thank you! Your message has been sent successfully.");
+              this.reset();
+            })
+            .catch((error) => {
+              alert("Error sending message. Please try again.");
+              console.error("Error:", error);
+            });
+        });
+    </script>
+  </body>
+</html>

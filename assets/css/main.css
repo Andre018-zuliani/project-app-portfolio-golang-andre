@@ -1,0 +1,218 @@
+:root {
+  --primary: #1d4ed8;
+  --primary-dark: #0f2e8a;
+  --accent: #f59e0b;
+  --muted: #6b7280;
+  --bg: #0b1021;
+  --panel: #11182f;
+  --text: #e5e7eb;
+}
+
+body {
+  background: linear-gradient(180deg, #0b1021 0%, #0c1227 40%, #0f142c 100%);
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #f8fafc;
+}
+
+header {
+  background: radial-gradient(
+      circle at 20% 20%,
+      rgba(29, 78, 216, 0.35),
+      transparent 35%
+    ),
+    radial-gradient(circle at 80% 0%, rgba(245, 158, 11, 0.2), transparent 25%),
+    linear-gradient(120deg, #0d1329 0%, #0b1021 55%, #0f142c 100%);
+  color: #e5e7eb;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.navbar-brand {
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #f8fafc;
+}
+
+.nav-link {
+  color: #cbd5f5 !important;
+  font-weight: 600;
+  padding: 10px 16px !important;
+  border-radius: 24px;
+  margin-left: 8px;
+  transition: all 0.2s ease;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.hero-tagline {
+  font-size: 1.1rem;
+  color: #d1d5db;
+  max-width: 520px;
+}
+
+.section-title {
+  color: #f8fafc;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.section-subtitle {
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.section-space {
+  padding: 72px 0;
+}
+
+.gradient-badge {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #e5e7eb;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.project-card,
+.experience-card {
+  background: var(--panel);
+  color: #e5e7eb;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.2s ease;
+}
+
+.project-card:hover,
+.experience-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.project-card .badge,
+.experience-card .badge {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e5e7eb;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.experience-card small {
+  color: #9ca3af;
+}
+
+.card-title {
+  color: #e5e7eb;
+}
+
+.badge-custom {
+  background: rgba(29, 78, 216, 0.12);
+  color: #bfdbfe;
+  border: 1px solid rgba(59, 130, 246, 0.4);
+}
+
+.badge-outline {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #dbeafe;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+footer {
+  background: #0a0f1f;
+  color: #9ca3af;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(29, 78, 216, 0.12);
+  color: #bfdbfe;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 12px 30px rgba(29, 78, 216, 0.25);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.btn-outline-light {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #e5e7eb;
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+}
+
+.list-unstyled li + li {
+  margin-top: 10px;
+}
+
+.form-control {
+  background-color: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e5e7eb;
+}
+
+.form-control:focus {
+  border-color: rgba(245, 158, 11, 0.6);
+  box-shadow: 0 0 0 0.2rem rgba(245, 158, 11, 0.25);
+}
+
+.text-muted {
+  color: #94a3b8 !important;
+}
+
+.bg-gradient-primary {
+  background: linear-gradient(
+    135deg,
+    rgba(29, 78, 216, 0.95) 0%,
+    rgba(15, 46, 138, 0.95) 100%
+  );
+}
+
+.text-white-75 {
+  color: rgba(255, 255, 255, 0.75) !important;
+}

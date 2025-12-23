@@ -1,0 +1,49 @@
+{{define "navbar"}}
+<nav
+  class="fixed top-0 w-full bg-gray-900/90 backdrop-blur-md z-50 border-b border-gray-800"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center py-4">
+      <div class="text-xl font-bold text-blue-400">Andre Portfolio</div>
+      <div class="hidden md:flex space-x-8">
+        <a
+          href="#home"
+          class="hover:text-blue-400 transition-colors cursor-pointer nav-link"
+          data-section="home"
+        >
+          Home
+        </a>
+        <a
+          href="#about"
+          class="hover:text-blue-400 transition-colors cursor-pointer nav-link"
+          data-section="about"
+        >
+          About
+        </a>
+        <a
+          href="#projects"
+          class="hover:text-blue-400 transition-colors cursor-pointer nav-link"
+          data-section="projects"
+        >
+          Projects
+        </a>
+        <a
+          href="#contact"
+          class="hover:text-blue-400 transition-colors cursor-pointer nav-link"
+          data-section="contact"
+        >
+          Contact
+        </a>
+      </div>
+      <a
+        href="#contact"
+        class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition-colors flex items-center gap-2 nav-link"
+        data-section="contact"
+      >
+        <i class="fas fa-envelope w-4 h-4"></i>
+        Contact
+      </a>
+    </div>
+  </div>
+</nav>
+{{end}}
