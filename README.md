@@ -97,14 +97,20 @@ Buat database PostgreSQL:
 CREATE DATABASE portfolio_db;
 ```
 
-Jalankan migrations:
+**Opsi A: Restore dari Backup (Rekomendasi)**
+
+```bash
+psql -U postgres -d portfolio_db -f backup_portfolio_db.sql
+```
+
+**Opsi B: Jalankan Migrations Manual**
 
 ```bash
 psql -U postgres -d portfolio_db -f migrations/001_init_schema.sql
 psql -U postgres -d portfolio_db -f migrations/002_insert_sample_data.sql
 ```
 
-Atau gunakan seeder:
+**Opsi C: Gunakan Seeder**
 
 ```bash
 go run cmd/seed/main.go
@@ -263,6 +269,39 @@ curl -X POST http://localhost:8080/api/contacts \
 ├─────────────┤
 │  Database   │ ← PostgreSQL
 └─────────────┘
+```
+
+## 💾 Database Backup & Restore
+
+### File Backup
+
+File `backup_portfolio_db.sql` berisi backup lengkap database portfolio termasuk:
+
+- Schema database (tabel, indexes, constraints)
+- Data proyek portfolio
+- Data pengalaman kerja
+- Struktur tabel contacts
+
+📖 **Untuk panduan lengkap backup & restore, lihat [DATABASE_BACKUP.md](DATABASE_BACKUP.md)**
+
+### Quick Start: Restore Database
+
+```bash
+# Buat database baru
+createdb -U postgres portfolio_db
+
+# Restore dari backup
+psql -U postgres -d portfolio_db -f backup_portfolio_db.sql
+```
+
+### Quick Start: Membuat Backup Baru
+
+```bash
+# Windows PowerShell
+$env:PGPASSWORD="postgres"; & "C:\Program Files\PostgreSQL\18\bin\pg_dump.exe" -U postgres -d portfolio_db -f backup_portfolio_db_new.sql
+
+# Linux/Mac
+pg_dump -U postgres -d portfolio_db -f backup_portfolio_db_new.sql
 ```
 
 ## 🔒 Validasi Input
